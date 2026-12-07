@@ -128,7 +128,27 @@ def _to_jsonable(o):
     return o
 
 
-def run_experiment(cfg: ExperimentConfig, log=print) -> Path:
+def completed_run(cfg: ExperimentConfig) -> Path | None:
+    """An earlier finished run with the same configuration (metrics.json written last), if any."""
+    suffix = f"_{cfg.model}_{cfg.protocol}_S{cfg.subject:02d}_seed{cfg.seed}" + (f"_{cfg.tag}" if cfg.tag else "")
+    want = _to_jsonable(cfg)
+    for d in sorted(RUNS_DIR.glob(f"*{suffix}"), reverse=True):
+        f = d / "metrics.json"
+        if d.name.endswith(suffix) and f.exists():
+            try:
+                if json.loads(f.read_text()).get("config") == want:
+                    return d
+            except json.JSONDecodeError:
+                continue
+    return None
+
+
+def run_experiment(cfg: ExperimentConfig, log=print, resume: bool = True) -> Path:
+    """Train + evaluate one configuration. With resume=True an identical finished run is reused,
+    so an interrupted notebook can simply be re-run."""
+    if resume and (done := completed_run(cfg)) is not None:
+        log(f"[skip] already finished: {done.name}")
+        return done
     t0 = time.time()
     ec = cfg.epochs_cfg
     fs = ec.preprocess.fs
