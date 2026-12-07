@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+runs/
+*.db
+web/node_modules/
+web/dist/
+.DS_Store
+
+# ROS 2 workspace build products
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+# notebooks / editors
+.ipynb_checkpoints/
+.vscode/
+# local operator settings (arm address etc.)
+configs/settings.json
+*.tsbuildinfo

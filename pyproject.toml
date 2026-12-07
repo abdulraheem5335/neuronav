@@ -1,0 +1,25 @@
+[project]
+name = "neuronav"
+version = "0.1.0"
+description = "Neuronav: EEG BCI with domain adaptation and uncertainty-gated robotic arm control"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "scipy", "mne", "torch", "scikit-learn", "pyyaml",
+  "fastapi", "uvicorn", "websockets", "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+notebooks = ["jupyter", "nbformat", "nbconvert", "ipykernel", "nest_asyncio", "pandas"]
+# lets the venv's Python import a sourced ROS 2 install (rclpy) for the Gazebo arm
+ros = ["empy<5", "lark", "osrf-pycommon"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

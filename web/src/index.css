@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "uplot/dist/uPlot.min.css";
+
+:root {
+  color-scheme: dark;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  background: #090c11;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+html { scroll-behavior: smooth; }
+::selection { background: rgb(56 189 248 / 0.3); }
+
+/* ---- shared components ---- */
+.card { @apply rounded-xl border border-white/10 bg-[#0d1219] p-4; }
+.panel { @apply rounded-2xl border border-white/10 bg-[#0d1219]/80 p-6 transition-colors hover:border-white/15; }
+.label { @apply text-xs uppercase tracking-wide text-slate-400; }
+.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-sky-400; }
+.btn { @apply rounded-lg px-3 py-1.5 text-sm font-medium transition disabled:opacity-40 disabled:cursor-not-allowed; }
+.btn-primary { @apply inline-flex items-center rounded-full bg-sky-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-300; }
+.btn-ghost { @apply inline-flex items-center rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-white/30 hover:text-white; }
+.input { @apply rounded-md border border-white/10 bg-[#090c11] px-2 py-1 text-sm; }
+.gate-rule { @apply flex items-center justify-between rounded-lg border border-white/5 bg-white/[0.02] px-4 py-2.5 text-slate-300; }
+
+.text-gradient {
+  background: linear-gradient(90deg, #7dd3fc, #5eead4);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-glow {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(56 189 248 / 0.13), transparent 60%),
+    radial-gradient(40rem 25rem at 0% 20%, rgb(45 212 191 / 0.07), transparent 60%);
+}
+
+/* ---- motion ---- */
+@keyframes hero-scroll { from { transform: translateX(0); } to { transform: translateX(-640px); } }
+.hero-scroll { animation: hero-scroll 14s linear infinite; }
+@keyframes arm-swing { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-11deg); } }
+.arm-swing { animation: arm-swing 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll, .arm-swing, .animate-pulse { animation: none; }
+  html { scroll-behavior: auto; }
+}

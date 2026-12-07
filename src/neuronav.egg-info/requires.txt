@@ -1,0 +1,14 @@
+numpy
+scipy
+mne
+torch
+scikit-learn
+pyyaml
+fastapi
+uvicorn
+websockets
+matplotlib
+
+[dev]
+pytest
+httpx

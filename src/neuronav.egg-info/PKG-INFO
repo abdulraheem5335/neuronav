@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: neuronav
+Version: 0.1.0
+Summary: Neuronav: EEG BCI with domain adaptation and uncertainty-gated robotic arm control
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: mne
+Requires-Dist: torch
+Requires-Dist: scikit-learn
+Requires-Dist: pyyaml
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: websockets
+Requires-Dist: matplotlib
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: httpx; extra == "dev"
