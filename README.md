@@ -28,6 +28,7 @@ Training and analysis live in `notebooks/`. Select the **Python (neuronav)** ker
 | `02_train_within_subject` | EEGNet and CSP+LDA, session T → E, 2 s vs. 4 s windows |
 | `03_cross_subject_domain_adaptation` | Leave-one-subject-out, with and without Euclidean Alignment |
 | `04_uncertainty_and_gate` | Calibration, risk–coverage, artifact trials, closed-loop gate ON vs. OFF |
+| `05_paper_replication_kaggle` | **Kaggle GPU.** EEGNet, ShallowConvNet, EEG-TCNet, ATCNet and TCFormer under the authors' own protocols, compared with their published numbers |
 
 To run them on Kaggle or Colab with a GPU, uncomment the first cell (clone + `pip install -e`, set `NEURONAV_DATA`).
 For a run without the notebook UI:
