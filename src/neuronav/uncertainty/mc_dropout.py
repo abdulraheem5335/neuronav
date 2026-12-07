@@ -14,9 +14,14 @@ def _enable_dropout(model: nn.Module) -> None:
 
 
 @torch.no_grad()
-def mc_logits(model: nn.Module, x: np.ndarray | torch.Tensor, passes: int = 30, batch: int = 256) -> np.ndarray:
-    """Return logits of shape (passes, n, classes). passes=1 with dropout off = deterministic."""
+def mc_logits(model: nn.Module, x: np.ndarray | torch.Tensor, passes: int = 30, batch: int = 256,
+              max_rows: int = 512) -> np.ndarray:
+    """Return logits of shape (passes, n, classes). passes=1 with dropout off = deterministic.
+
+    Each forward call sees at most `max_rows` inputs (trials x passes): activation memory grows with
+    rows x channels x samples, and 30 passes x 256 four-second trials needed ~11 GB for EEGNet."""
     xt = torch.as_tensor(x, dtype=torch.float32)
+    batch = max(1, min(batch, max_rows // max(1, passes)))
     if passes <= 1:
         model.eval()
         return np.stack([np.concatenate([model(xt[i:i + batch]).numpy() for i in range(0, len(xt), batch)])])
